@@ -89,7 +89,7 @@
     view.innerHTML = '';
     var box = document.createElement('form');
     box.className = 'login';
-    box.innerHTML = '<h2>Sign in</h2><p>Enter your Caladan email. We send you a link; open it on this device.</p>' +
+    box.innerHTML = '<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#app-mark"/></svg></span><h2>Sign in to Caladan hub</h2><p>Enter your Caladan email. We send you a link; open it on this device.</p>' +
       '<input type="email" required autocomplete="email" placeholder="name@caladanworlds.com"><button type="submit">Send sign-in link</button><p class="login-note" aria-live="polite"></p>';
     var input = box.querySelector('input'), note = box.querySelector('.login-note'), btn = box.querySelector('button');
     box.addEventListener('submit', function (e) {

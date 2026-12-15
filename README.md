@@ -49,4 +49,11 @@ Every visual change follows these, so the page never needs a redesign pass. When
 - How change-motion works: every number and bar fill carries `data-k` (a stable key, e.g. `pipe-customers-Lead-bar`) and `data-v` (its value). `H.render()` snapshots them before redrawing and `H.settle()` (in `js/util.js`) animates only what changed. New numbers and bars must carry both attributes, or they will simply snap. `H.calm` is the reduced-motion switch; every animation checks it.
 - No loops, except a live status dot and the loading shimmer.
 
+**Shared shell (the hub, Mentat and Irulan are one family).** This is the one home for what the three apps share; Mentat's `docs/DESIGN.md` and Irulan's README link here. Change it here first, then in all three.
+- App mark: a 64-unit tile with 16 radius filled with the brand gradient, and one dark (`--brand-black`) glyph drawn with a 5 to 5.5 round stroke: hub = linked nodes, Mentat = check, Irulan = lines. The browser icon and the mark in the page are the same drawing. In the page it is 28px beside the name at 16px, weight 600; 32px on the sign-in card.
+- Top bar: 52px (36px controls, 8px above and below), a hairline under it, the page colour at 84% with a blur. The lookup field is 36px, radius 10, 13px text, a magnifier at the left and a `/` key hint at the right.
+- Left rail (Mentat, Irulan): 208px, 12px padding. Items are 36px tall, radius 10, 13px medium in `--ink2`, with a 16px line icon or an 8px colour dot. The current item has the `--accent-soft` fill, `--ink` text at 600 and an accent icon. Who is signed in and "Sign out" sit at the bottom above a hairline.
+- Sign-in card: 380px, radius 16, 28px padding, the mark, "Sign in to <app>" at 20px, 13px muted help, a 40px field and a 40px accent button.
+- Categories take the series colours `--s1` to `--s5` and keep them everywhere (Mentat workstreams, Irulan shelves), shown as a strip or dot next to the word.
+
 **Before committing a visual change:** compare it with the references above, then do rule 6 (light and dark, desktop and phone, no console errors).
